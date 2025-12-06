@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Processing Website</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Biome:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="hamburger-menu" onclick="toggleHistory()">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+            <h1 class="page-title">Title</h1>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- History Sidebar (Hidden by default) -->
+            <aside class="sidebar history-sidebar" id="historySidebar">
+                <h2 class="history-label">history</h2>
+                <div class="history-content">
+                    <p>Previous data will appear here...</p>
+                </div>
+            </aside>
+
+            <!-- Function Blocks Panel -->
+            <aside class="function-blocks-panel">
+                <!-- Clean Section -->
+                <div class="action-block clean-block">
+                    <div class="block-header" onclick="toggleDropdown('clean')">
+                        <span>Clean</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content" id="clean-dropdown">
+                        <div class="dropdown-item">>highlight error</div>
+                        <div class="dropdown-item">>auto correct</div>
+                    </div>
+                </div>
+
+                <!-- Organized Section -->
+                <div class="action-block organized-block">
+                    <div class="block-header" onclick="toggleDropdown('organized')">
+                        <span>Organized</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content" id="organized-dropdown">
+                        <div class="dropdown-item">>alphabetical order</div>
+                        <div class="dropdown-item">>numerical order</div>
+                    </div>
+                </div>
+
+                <!-- Filter Section -->
+                <div class="action-block filter-block">
+                    <div class="block-header" onclick="toggleDropdown('filter')">
+                        <span>Filter</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content" id="filter-dropdown">
+                        <div class="filter-inputs">
+                            <input type="text" placeholder="Row selection" class="filter-input">
+                            <input type="text" placeholder="Column selection" class="filter-input">
+                            <select class="filter-input">
+                                <option>Filter row</option>
+                                <option>Filter condition</option>
+                            </select>
+                            <select class="filter-input">
+                                <option>Equals</option>
+                                <option>Not equals</option>
+                                <option>Greater than</option>
+                                <option>Less than</option>
+                                <option>Contains</option>
+                            </select>
+                            <input type="text" placeholder="Filter value" class="filter-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualization Section -->
+                <div class="action-block visualization-block">
+                    <div class="block-header" onclick="toggleDropdown('visualization')">
+                        <span>Visualization</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content" id="visualization-dropdown">
+                        <div class="dropdown-item" onclick="toggleSubDropdown('chart-selection', event)">>chart selection</div>
+                        <div class="sub-dropdown" id="chart-selection">
+                            <div class="dropdown-item" onclick="selectChart('bar', event)">>bar chart</div>
+                            <div class="dropdown-item" onclick="selectChart('pie', event)">>pie chart</div>
+                            <div class="dropdown-item" onclick="selectChart('line', event)">>line chart</div>
+                            <div class="dropdown-item" onclick="selectChart('doughnut', event)">>doughnut chart</div>
+                            <div class="dropdown-item" onclick="selectChart('radar', event)">>radar chart</div>
+                            <div class="dropdown-item" onclick="selectChart('scatter', event)">>scatter plot</div>
+                            <div class="dropdown-item" onclick="selectChart('area', event)">>area chart</div>
+                            <div class="chart-axis-selection" id="chart-axis-selection" style="display: none;">
+                                <select class="axis-select" onclick="event.stopPropagation();">
+                                    <option>Select X-axis data</option>
+                                    <option>Column 1</option>
+                                    <option>Column 2</option>
+                                    <option>Column 3</option>
+                                    <option>Column 4</option>
+                                </select>
+                                <select class="axis-select" onclick="event.stopPropagation();">
+                                    <option>Select Y-axis data</option>
+                                    <option>Column 1</option>
+                                    <option>Column 2</option>
+                                    <option>Column 3</option>
+                                    <option>Column 4</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="dropdown-item" onclick="toggleSubDropdown('summary-stats', event)">>summary stats</div>
+                        <div class="sub-dropdown" id="summary-stats">
+                            <div class="dropdown-item">>Sum</div>
+                            <div class="dropdown-item">>Minimum</div>
+                            <div class="dropdown-item">>Maximum</div>
+                            <div class="dropdown-item">>standard deviation</div>
+                            <div class="dropdown-item">>variance</div>
+                            <div class="dropdown-item">>First Quartile (Q25)</div>
+                            <div class="dropdown-item">>Third Quartile (Q75)</div>
+                            <div class="dropdown-item">>Skewness</div>
+                            <div class="dropdown-item">>Kurtosis</div>
+                            <div class="dropdown-item">>Normal Distribution Graph</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Main Content Panel -->
+            <main class="content-panel">
+                <!-- File Upload Area -->
+                <div class="upload-section">
+                    <div class="upload-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12l7-7 7 7"/>
+                        </svg>
+                    </div>
+                    <div class="file-drop-zone" id="dropZone">
+                        <p>drop / drag ur file</p>
+                    </div>
+                </div>
+
+                <!-- Main Display Area -->
+                <div class="display-area">
+                    <div class="undo-icon" title="undo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 7v6h6M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/>
+                        </svg>
+                    </div>
+                    
+                    <!-- Data Table -->
+                    <div class="data-table-container">
+                        <table class="data-table" id="dataTable">
+                            <thead>
+                                <tr>
+                                    <th>Column 1</th>
+                                    <th>Column 2</th>
+                                    <th>Column 3</th>
+                                    <th>Column 4</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Sample Data 1</td>
+                                    <td>Sample Data 2</td>
+                                    <td>Sample Data 3</td>
+                                    <td>Sample Data 4</td>
+                                </tr>
+                                <tr>
+                                    <td>Sample Data 5</td>
+                                    <td>Sample Data 6</td>
+                                    <td>Sample Data 7</td>
+                                    <td>Sample Data 8</td>
+                                </tr>
+                                <tr>
+                                    <td>Sample Data 9</td>
+                                    <td>Sample Data 10</td>
+                                    <td>Sample Data 11</td>
+                                    <td>Sample Data 12</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="download-icon" title="Download">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" stroke-width="2">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M3 21h18"/>
+                        </svg>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function toggleHistory() {
+            const historySidebar = document.getElementById('historySidebar');
+            const mainContent = document.querySelector('.main-content');
+            historySidebar.classList.toggle('active');
+            mainContent.classList.toggle('history-open');
+        }
+
+        function toggleDropdown(blockName) {
+            const dropdown = document.getElementById(blockName + '-dropdown');
+            const allDropdowns = document.querySelectorAll('.dropdown-content');
+            const allArrows = document.querySelectorAll('.dropdown-arrow');
+            
+            // Close all other dropdowns
+            allDropdowns.forEach((dd, index) => {
+                if (dd !== dropdown) {
+                    dd.classList.remove('active');
+                    const parentBlock = dd.closest('.action-block');
+                    if (parentBlock) {
+                        const arrow = parentBlock.querySelector('.dropdown-arrow');
+                        if (arrow) arrow.style.transform = 'rotate(0deg)';
+                    }
+                }
+            });
+            
+            // Toggle current dropdown
+            dropdown.classList.toggle('active');
+            const arrow = dropdown.previousElementSibling.querySelector('.dropdown-arrow');
+            if (dropdown.classList.contains('active')) {
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function toggleSubDropdown(id, event) {
+            if (event) event.stopPropagation();
+            const subDropdown = document.getElementById(id);
+            subDropdown.classList.toggle('active');
+        }
+
+        function selectChart(chartType, event) {
+            if (event) event.stopPropagation();
+            const axisSelection = document.getElementById('chart-axis-selection');
+            if (chartType === 'pie') {
+                axisSelection.style.display = 'none';
+            } else {
+                axisSelection.style.display = 'block';
+            }
+        }
+
+        // File upload handling
+        const dropZone = document.getElementById('dropZone');
+        
+        dropZone.addEventListener('click', () => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.csv,.xlsx,.xls';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    dropZone.querySelector('p').textContent = file.name;
+                }
+            };
+            input.click();
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('drag-over');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            const file = e.dataTransfer.files[0];
+            if (file) {
+                dropZone.querySelector('p').textContent = file.name;
+            }
+        });
+    </script>
+</body>
+</html>
+
